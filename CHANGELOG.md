@@ -1,5 +1,10 @@
 # 更新日志
 
+## 1.7.0
+
+- 移除 **库库 AI（`https://kuku.baidu.com/`）** 签到支持：从 `src/registry.json` 移除站点项，删除 `src/sites/kuku.js` 适配器及对应测试，清理页面执行器中的 `passport.baidu.com` 跳转匹配。
+- 重新生成 `dist/` 脚本与订阅：页面执行器移除 `https://kuku.baidu.com/*` 的 `@match` 规则及用户配置中的库库站点开关，启动器不再打开该网站；旧版遗留在本地的 `sites.kuku` / `completed:kuku` 键将被安全忽略，不影响其余四站运行。
+
 ## 1.6.1
 
 - 修复 **库库 AI（`kuku.baidu.com`）** 签到逻辑与入口，解决旧版直接打开 `/operation/activitys/kukuPcSignAct/main?sc_daily_checkin=...` 触发服务端跨网关 `STOKEN` 域冲突、进而在 SSO 校验时下发 `Set-Cookie: BDUSS=; expires=1970` 强制注销百度全站登录凭证的问题。

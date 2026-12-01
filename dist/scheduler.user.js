@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         三站签到 · 定时与一键执行
 // @namespace    local.namehitherto.checkin
-// @version      1.6.1
+// @version      1.7.0
 // @description  浏览器启动时检查每日状态并打开未完成网站；支持设备级本地开关与全局手动一键全站重新核验
 // @background
 // @storageName  local.namehitherto.three-sites.checkin.v1
@@ -40,10 +40,6 @@ sites:
     title: "ECY Cloud：启用签到"
     type: checkbox
     default: true
-  kuku:
-    title: "库库 AI：启用签到"
-    type: checkbox
-    default: true
   hifiti:
     title: "HiFiTi 音乐磁场：启用签到"
     type: checkbox
@@ -74,7 +70,7 @@ schedule:
 
 return (async () => {
   'use strict';
-  const VERSION = "1.6.1";
+  const VERSION = "1.7.0";
   const SITE = {
   "zhiyao": {
     "id": "zhiyao",
@@ -119,28 +115,6 @@ return (async () => {
     "loginPrefixes": [
       "/auth/"
     ]
-  },
-  "kuku": {
-    "id": "kuku",
-    "name": "库库 AI",
-    "adapter": "kuku",
-    "url": "https://kuku.baidu.com/",
-    "cleanUrl": true,
-    "hosts": [
-      "kuku.baidu.com"
-    ],
-    "matches": [
-      "https://kuku.baidu.com/*"
-    ],
-    "autoPaths": [
-      "/"
-    ],
-    "defaultEnabled": true,
-    "loginPaths": [
-      "/login",
-      "/genflowpro"
-    ],
-    "loginPrefixes": []
   },
   "hifiti": {
     "id": "hifiti",

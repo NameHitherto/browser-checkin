@@ -84,7 +84,7 @@
         return { http: response.status, login: response.status === 401, forbidden: response.status === 403 };
       }
       if (!allowedOrigins.includes(new URL(response.url || target.href).origin)) return { login: true };
-      if (/\/auth\/login|passport\.baidu\.com/.test(response.url || '')) return { login: true };
+      if (/\/auth\/login/.test(response.url || '')) return { login: true };
       const text = await response.text();
       let data;
       try { data = JSON.parse(text); }

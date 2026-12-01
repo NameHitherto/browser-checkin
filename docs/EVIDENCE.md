@@ -70,3 +70,9 @@
 - 实时核对 `LeftSidebar.gn39d8wy.js`、`SigninPromoWidget.j2gsej9u.js`、`signin-collapse.fzfopbra.js` 与 `HoverCardTrigger.kiev9w2w.js`：主工作台左侧栏内置 `[data-testid="sidebar-signin-entry"]`（`SigninSidebarEntry`）与左下角 `[data-testid="signin-promo"]`（`SigninPromoWidget`），悬停侧栏按钮即挂载 `[data-testid="sidebar-signin-card"]`；其 `SigninPromoCard` 通过主站 `http.post` 调用 `/act/v2/kukuai30/homepage` 与 `/act/v2/kukuai30/signin`（自动携带 `v1.15.0` 会话参数与 `dfxaf3` 反作弊参数），提交后重新请求 `homepage` 校验 `signed_today === true` 并将按钮更新为 `去抽会员` / `去抽会员 (s)`。在真实已登录 Chrome 会话中只读实测悬停 `[data-testid="sidebar-signin-entry"]`，确认卡片正常挂载并返回 `ctaText: "去抽会员"`（且在跨轮次连签 `calendar` 状态为 `5` 时 `.signin-promo-day--signed-today` 为 `false`，以按钮状态为准）。
 - 注册表将 `kuku.url` 改为 `https://kuku.baidu.com/`、`autoPaths: ["/"]`、`loginPaths: ["/login", "/genflowpro"]` 并启用 `cleanUrl: true`（打开标签页不附加 `sc_daily_checkin` 查询参数，改由 `pending:kuku` 单次消费恢复任务）；适配器改为操作主工作台原生签到卡片并在确认已签后自动关闭悬停浮层，保留主工作台同源活动中心 iframe 回退，拒绝在 `/operation/activitys/kukuPcSignAct/main` 直接运行。
 - 95 项本地测试（89 项离线行为场景、3 项零定时器空闲性能检查与 3 项构建/注册检查）通过，构建及构建一致性检查通过；真实已登录浏览器仅执行了主工作台侧栏悬停已签态只读核验，未触发额外签到提交。
+
+## 1.7.0 移除库库 AI（2026-12-02）
+
+- 按用户要求移除库库 AI（`https://kuku.baidu.com/`）：从 `src/registry.json` 移除该站点、删除 `src/sites/kuku.js`、清理 `src/worker.js` 中的 `passport.baidu.com` 跳转正则，并移除对应的库库离线测试。
+- 重新构建全部 5 个发布文件，确认生成物不再包含 `kuku.baidu.com` 的 `@match`、站点开关或适配器逻辑，且本地遗留的 `sites.kuku` / `completed:kuku` 存储键不会触发任何打开或执行。
+- 87 项本地测试（81 项离线行为场景、3 项零定时器空闲性能检查与 3 项构建/注册检查）通过，构建及构建一致性检查通过。

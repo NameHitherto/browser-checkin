@@ -42,11 +42,13 @@ test('注册表拒绝重复 id、宽泛权限和含凭据的入口',()=>{
  assert.throws(()=>validateRegistry(mutate(x=>x[0].apiOrigins=['https://api.zhiyaoapi.top/v1'])));
  assert.throws(()=>validateRegistry(mutate(x=>x[0].apiOrigins=['https://api.other.invalid'])));
  assert.doesNotThrow(()=>validateRegistry(mutate(x=>x[0].apiOrigins=['https://api.zhiyaoapi.top'])));
- const kukuSite=registry.find(site=>site.id==='kuku');
- assert.equal(kukuSite.url,'https://kuku.baidu.com/');
- assert.equal(kukuSite.cleanUrl,true);
- assert.ok(kukuSite.loginPaths.includes('/genflowpro'));
+ assert.equal(registry.some(site=>site.id==='kuku'||site.hosts.includes('kuku.baidu.com')),false);
 });
-test('站点删除后无需保留不存在的适配器或域名',()=>{
+test('站点删除后无需保留不存在的适配器或域名',async()=>{
  const reduced=registry.filter(site=>site.id!=='ecy');assert.equal(validateRegistry(reduced).length,registry.length-1);assert.ok(!reduced.some(site=>site.hosts.includes('owo.ecycloud.com')));
+ const files=await generate();
+ for(const name of ['worker.user.js','worker.meta.js','scheduler.user.js']){
+  assert.doesNotMatch(files[name],/kuku\.baidu\.com/i);
+  assert.doesNotMatch(files[name],/["']?kuku["']?\s*:/);
+ }
 });
